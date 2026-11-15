@@ -1,0 +1,81 @@
+using UnityEngine;
+using UnityEngine.InputSystem;
+using System.Collections;
+
+public class PlayerAttack : MonoBehaviour
+{
+
+    private static readonly int AttackSideHash = Animator.StringToHash("AttackSide");
+    private static readonly int AttackDownHash = Animator.StringToHash("AttackDown");
+    private static readonly int AttackUpHash = Animator.StringToHash("AttackUp");
+
+    private Animator animator;
+    private SpriteRenderer spriteRenderer;
+    private PlayerMovement movement;
+    private bool isAttacking;
+
+    private float sideAttackDuration;
+    private float upAttackDuration;
+    private float downAttackDuration;
+
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    private void Awake()
+    {
+        animator = GetComponentInChildren<Animator>();
+        spriteRenderer = GetComponentInChildren<SpriteRenderer>();
+        movement = GetComponent<PlayerMovement>();
+
+        sideAttackDuration = GetClipLength("AttackSide");
+        upAttackDuration = GetClipLength("AttackUp");
+        downAttackDuration = GetClipLength("AttackDown");
+    }
+
+    // Update is called once per frame
+    private void Update()
+    {
+        if(isAttacking) return;
+
+        Keyboard kb = Keyboard.current;
+        if(kb==null) return;
+
+        if (kb.hKey.wasPressedThisFrame) {
+            spriteRenderer.flipX=true;
+            StartCoroutine(Attack(AttackSideHash, sideAttackDuration));
+        }
+
+        if (kb.jKey.wasPressedThisFrame)
+        {
+            spriteRenderer.flipX=false;
+            StartCoroutine(Attack(AttackSideHash, sideAttackDuration));
+        }
+
+        if (kb.kKey.wasPressedThisFrame) StartCoroutine(Attack(AttackUpHash, upAttackDuration));
+        if (kb.lKey.wasPressedThisFrame) StartCoroutine(Attack(AttackDownHash, downAttackDuration));
+    
+    }
+
+    private IEnumerator Attack(int triggerHash, float duration)
+    {
+        isAttacking = true;
+        movement.CanMove = false;
+        animator.SetTrigger(triggerHash);
+
+        yield return new WaitForSeconds(duration);
+
+        animator.ResetTrigger(triggerHash);
+
+        movement.CanMove = true;
+        isAttacking = false;
+    }
+
+    private float GetClipLength(string clipName)
+    {
+        foreach (AnimationClip clip in animator.runtimeAnimatorController.animationClips)
+        {
+            if (clip.name == clipName) return clip.length;
+        }
+
+        Debug.LogWarning($"Klip '{clipName}' nenalezen, používám 0.4 s");
+        return 0.4f;
+    }
+}

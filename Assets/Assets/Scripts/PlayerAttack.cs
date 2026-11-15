@@ -38,19 +38,19 @@ public class PlayerAttack : MonoBehaviour
         Keyboard kb = Keyboard.current;
         if(kb==null) return;
 
-        if (kb.hKey.wasPressedThisFrame) {
+        if (kb.jKey.wasPressedThisFrame) {
             spriteRenderer.flipX=true;
             StartCoroutine(Attack(AttackSideHash, sideAttackDuration));
         }
 
-        if (kb.jKey.wasPressedThisFrame)
+        if (kb.lKey.wasPressedThisFrame)
         {
             spriteRenderer.flipX=false;
             StartCoroutine(Attack(AttackSideHash, sideAttackDuration));
         }
 
-        if (kb.kKey.wasPressedThisFrame) StartCoroutine(Attack(AttackUpHash, upAttackDuration));
-        if (kb.lKey.wasPressedThisFrame) StartCoroutine(Attack(AttackDownHash, downAttackDuration));
+        if (kb.iKey.wasPressedThisFrame) StartCoroutine(Attack(AttackUpHash, upAttackDuration));
+        if (kb.kKey.wasPressedThisFrame) StartCoroutine(Attack(AttackDownHash, downAttackDuration));
     
     }
 

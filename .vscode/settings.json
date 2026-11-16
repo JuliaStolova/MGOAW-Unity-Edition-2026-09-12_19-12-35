@@ -67,5 +67,5 @@
         "*.sln": "*.csproj",
         "*.slnx": "*.csproj"
     },
-    "dotnet.defaultSolution": "MGOAW-Unity-Edition-2026-09-12_19-12-35.slnx"
+    "dotnet.defaultSolution": "MGOAW Unity Edition.slnx"
 }

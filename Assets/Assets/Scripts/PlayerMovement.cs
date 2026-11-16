@@ -6,8 +6,8 @@ using UnityEngine.InputSystem;
 public class PlayerMovement : MonoBehaviour
 {
     [Header("Pohyb")]
-    public float stepDistance = 0.5f;
-    public float moveDuration = 0.1f;
+    public float stepDistance = 0.8f;
+    public float moveDuration = 0.05f;
     public float waitDuration = 0.15f;
 
     public bool CanMove {get;set;} = true;

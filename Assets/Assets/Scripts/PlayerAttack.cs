@@ -6,6 +6,7 @@ public class PlayerAttack : MonoBehaviour
 {
 
     private static readonly int AttackSideHash = Animator.StringToHash("AttackSide");
+    private static readonly int AttackSideVariantHash = Animator.StringToHash("AttackSideVariant");
     private static readonly int AttackDownHash = Animator.StringToHash("AttackDown");
     private static readonly int AttackUpHash = Animator.StringToHash("AttackUp");
 
@@ -14,9 +15,10 @@ public class PlayerAttack : MonoBehaviour
     private PlayerMovement movement;
     private bool isAttacking;
 
-    private float sideAttackDuration;
+    private float[] sideAttackDuration = new float[3];
     private float upAttackDuration;
     private float downAttackDuration;
+    
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     private void Awake()
@@ -25,7 +27,9 @@ public class PlayerAttack : MonoBehaviour
         spriteRenderer = GetComponentInChildren<SpriteRenderer>();
         movement = GetComponent<PlayerMovement>();
 
-        sideAttackDuration = GetClipLength("AttackSide");
+        sideAttackDuration[0] = GetClipLength("AttackSide1");
+        sideAttackDuration[1] = GetClipLength("AttackSide2");
+        sideAttackDuration[2] = GetClipLength("AttackSide3");
         upAttackDuration = GetClipLength("AttackUp");
         downAttackDuration = GetClipLength("AttackDown");
     }
@@ -40,13 +44,13 @@ public class PlayerAttack : MonoBehaviour
 
         if (kb.jKey.wasPressedThisFrame) {
             spriteRenderer.flipX=true;
-            StartCoroutine(Attack(AttackSideHash, sideAttackDuration));
+            StartSideAttack();
         }
 
         if (kb.lKey.wasPressedThisFrame)
         {
             spriteRenderer.flipX=false;
-            StartCoroutine(Attack(AttackSideHash, sideAttackDuration));
+            StartSideAttack();
         }
 
         if (kb.iKey.wasPressedThisFrame) StartCoroutine(Attack(AttackUpHash, upAttackDuration));
@@ -77,5 +81,12 @@ public class PlayerAttack : MonoBehaviour
 
         Debug.LogWarning($"Klip '{clipName}' nenalezen, používám 0.4 s");
         return 0.4f;
+    }
+
+    private void StartSideAttack()
+    {
+        int variant = Random.Range(1,4);
+        animator.SetInteger(AttackSideVariantHash, variant);
+        StartCoroutine(Attack(AttackSideHash, sideAttackDuration[variant-1]));
     }
 }

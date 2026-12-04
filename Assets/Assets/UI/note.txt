@@ -1,0 +1,11 @@
+wood.png metal.png and no_armor.png go behind hp
+
+crafting menu uses same sprites as inventory
+
+the mims folder thing is ur money and uses a number overlay for the amount
+
+u have 5 hearts on normal difficulty, they take 2 hits to break, higher difficulties have those purplecookie hearts that are unusable
+
+and idk if u will need the closed backpack icon if the inventory will be on the left
+
+

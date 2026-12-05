@@ -16,6 +16,7 @@ GameObject:
   - component: {fileID: 4913612508273906757}
   - component: {fileID: 5480471738769537565}
   - component: {fileID: 822486768372559227}
+  - component: {fileID: 3611334135495457249}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -247,3 +248,26 @@ CircleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_Radius: 1.01
+--- !u!114 &3611334135495457249
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7572731486436913656}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6fa403ccf472c4134843a8f159247b8f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerTaunts
+  tauntSprites:
+  - {fileID: -2107775809734658955, guid: 014ff86dd213444b0a0fd4d4259e004d, type: 3}
+  - {fileID: 4982752170716224909, guid: 89d092dd29b9f45eba73db74f0737fad, type: 3}
+  - {fileID: -2421943582314891913, guid: a26e18115ddbb4a32a0be9b1006df17f, type: 3}
+  - {fileID: -2709156716882200754, guid: 7f132c3b79eb74d689858e3f8d85fdde, type: 3}
+  - {fileID: -7365437395926307655, guid: 41891b7a67c10472c9e11b6061e2c3f6, type: 3}
+  - {fileID: -9077019254685175454, guid: f0dd7f4dfaf624f76abd5a7a50f02a1f, type: 3}
+  - {fileID: -919325982596775917, guid: 96c33eb332f94438ab2c013791d083b2, type: 3}
+  - {fileID: -348987240110272820, guid: e8e6e53b8b7f9457a94f90a71aadea51, type: 3}
+  tauntSound: {fileID: 8300000, guid: 17bef7d6c384646729ec715c24c7b958, type: 3}
+  tauntDuration: 0.5

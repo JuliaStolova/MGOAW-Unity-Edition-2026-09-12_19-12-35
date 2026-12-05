@@ -16,10 +16,13 @@ public class PlayerAttack : MonoBehaviour
     private SpriteRenderer spriteRenderer;
     private PlayerMovement movement;
     private bool isAttacking;
+    private PlayerTaunts taunt;
 
     private float[] sideAttackDuration = new float[3];
     private float upAttackDuration;
     private float downAttackDuration;
+
+    public bool IsAttacking => isAttacking;
     
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -28,6 +31,7 @@ public class PlayerAttack : MonoBehaviour
         animator = GetComponentInChildren<Animator>();
         spriteRenderer = GetComponentInChildren<SpriteRenderer>();
         movement = GetComponent<PlayerMovement>();
+        taunt = GetComponent<PlayerTaunts>();
 
         sideAttackDuration[0] = GetClipLength("AttackSide1");
         sideAttackDuration[1] = GetClipLength("AttackSide2");
@@ -40,6 +44,7 @@ public class PlayerAttack : MonoBehaviour
     private void Update()
     {
         if(isAttacking) return;
+        if (taunt != null && taunt.IsTaunting) return;
 
         Keyboard kb = Keyboard.current;
         if(kb==null) return;

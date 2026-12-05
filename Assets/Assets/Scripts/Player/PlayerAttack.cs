@@ -10,6 +10,8 @@ public class PlayerAttack : MonoBehaviour
     private static readonly int AttackDownHash = Animator.StringToHash("AttackDown");
     private static readonly int AttackUpHash = Animator.StringToHash("AttackUp");
 
+    [SerializeField] public CircleCollider2D attackRange;
+
     private Animator animator;
     private SpriteRenderer spriteRenderer;
     private PlayerMovement movement;
@@ -62,7 +64,9 @@ public class PlayerAttack : MonoBehaviour
     {
         isAttacking = true;
         movement.CanMove = false;
+
         animator.SetTrigger(triggerHash);
+        HitTrees();
 
         yield return new WaitForSeconds(duration);
 
@@ -88,5 +92,17 @@ public class PlayerAttack : MonoBehaviour
         int variant = Random.Range(1,4);
         animator.SetInteger(AttackSideVariantHash, variant);
         StartCoroutine(Attack(AttackSideHash, sideAttackDuration[variant-1]));
+    }
+
+    private void HitTrees()
+    {
+        Vector2 center = attackRange.bounds.center;
+        float radius = attackRange.bounds.extents.x;
+
+        foreach (Collider2D collider in Physics2D.OverlapCircleAll(center, radius))
+        {
+            Tree tree = collider.GetComponentInParent<Tree>();
+            if (tree != null) tree.Hit();
+        }
     }
 }

@@ -134,8 +134,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
   stepDistance: 0.8
-  moveDuration: 0.1
-  waitDuration: 0.4
+  moveDuration: 0.05
+  waitDuration: 0.15
 --- !u!58 &2185581260194545577
 CircleCollider2D:
   m_ObjectHideFlags: 0

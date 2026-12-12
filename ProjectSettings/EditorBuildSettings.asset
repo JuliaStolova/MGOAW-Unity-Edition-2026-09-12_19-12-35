@@ -5,9 +5,15 @@ EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Scenes:
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/ProgrammingJuliaTEstScene.unity
     guid: 8c9cfa26abfee488c85f1582747f6a02
+  - enabled: 1
+    path: Assets/Scenes/Tests/ProgrammingTests.unity
+    guid: ff4754f9ddb3f4e7e95c7efcbaa50e4c
+  - enabled: 1
+    path: Assets/Scenes/Tests/SceneTestSwitch.unity
+    guid: 2d77c3258c40a4d56abd9f7c6775c3a5
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

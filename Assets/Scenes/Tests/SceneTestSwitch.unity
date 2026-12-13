@@ -226,7 +226,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a1cd5682259a348d5968ea6652cfc17e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SceneDoor
-  targetScene: ProgrammingTests
+  targetScene: Overworld
   doorRenderer: {fileID: 29287798}
   openSprite: {fileID: -9143947909529803172, guid: 6ee188b3fbd4c4a9e9540a3b40dfeb8c, type: 3}
   openSound: {fileID: 8300000, guid: 145f9117cff0d4f178676ca56c51f232, type: 3}

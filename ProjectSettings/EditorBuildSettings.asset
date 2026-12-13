@@ -14,6 +14,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Tests/SceneTestSwitch.unity
     guid: 2d77c3258c40a4d56abd9f7c6775c3a5
+  - enabled: 1
+    path: Assets/Scenes/Overworld/Overworld.unity
+    guid: 323a9fb5a17234f29ab3225cff650723
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

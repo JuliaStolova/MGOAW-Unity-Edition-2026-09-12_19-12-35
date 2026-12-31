@@ -50,7 +50,7 @@ public class PlayerMovement : MonoBehaviour
        if(kb.aKey.isPressed) input.x -= 1f;
 
        input = input.normalized;
-       if(!CanMove) input = Vector2.zero;
+       if(!CanMove || InventoryUI.IsSelecting) input = Vector2.zero;
 
        if(!isWalking&&input!=Vector2.zero) StartCoroutine(Step(input));
        

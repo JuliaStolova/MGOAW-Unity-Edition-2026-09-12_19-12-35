@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b3512db8aa5a45dead7a8e5d7df291c1, type: 3}
+  m_Name: Stick
+  m_EditorClassIdentifier: Assembly-CSharp::ItemData
+  id: stick
+  displayName: Stick
+  description: 
+  icon: {fileID: -306787472437928336, guid: 33aa2fea39ef7468a8b1f9dbbdad20a4, type: 3}

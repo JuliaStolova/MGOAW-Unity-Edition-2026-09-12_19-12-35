@@ -106,6 +106,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0d96099389a9145a69a5532e87ecfe42, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ItemPickup
+  item: {fileID: 11400000, guid: 2a34638ffd2a6492397788f6b32e1b4b, type: 2}
 --- !u!58 &7190625516016320457
 CircleCollider2D:
   m_ObjectHideFlags: 0

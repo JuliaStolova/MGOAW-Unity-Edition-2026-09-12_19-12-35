@@ -47,6 +47,10 @@ public class PlayerHealth : MonoBehaviour
         if (audioSource != null && hurtSound != null) audioSource.PlayOneShot(hurtSound);
 
         Debug.Log($"Player hit, {HalfHearts / 2f} of {maxHearts} hearts left");
-        if (HalfHearts == 0) Debug.Log("Player has no hearts left; death is not implemented yet");
+    }
+
+    public void RestoreFull()
+    {
+        lostHalfHearts = 0;
     }
 }

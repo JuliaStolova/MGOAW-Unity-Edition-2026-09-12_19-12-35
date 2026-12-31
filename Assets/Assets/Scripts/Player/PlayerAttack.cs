@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using System.Collections;
+using System.Collections.Generic;
 
 public class PlayerAttack : MonoBehaviour
 {
@@ -21,6 +22,8 @@ public class PlayerAttack : MonoBehaviour
     private float[] sideAttackDuration = new float[3];
     private float upAttackDuration;
     private float downAttackDuration;
+
+    private readonly HashSet<EnemyCat> catsHit = new HashSet<EnemyCat>();
 
     public bool IsAttacking => isAttacking;
     
@@ -73,7 +76,14 @@ public class PlayerAttack : MonoBehaviour
         animator.SetTrigger(triggerHash);
         HitTrees();
 
-        yield return new WaitForSeconds(duration);
+        // Cats can also slide into the punch, so check for them until it ends.
+        catsHit.Clear();
+        float endTime = Time.time + duration;
+        while (Time.time < endTime)
+        {
+            HitCats();
+            yield return null;
+        }
 
         animator.ResetTrigger(triggerHash);
 
@@ -108,6 +118,19 @@ public class PlayerAttack : MonoBehaviour
         {
             Tree tree = collider.GetComponentInParent<Tree>();
             if (tree != null) tree.Hit();
+        }
+    }
+
+    // One punch hits each cat only once.
+    private void HitCats()
+    {
+        Vector2 center = attackRange.bounds.center;
+        float radius = attackRange.bounds.extents.x;
+
+        foreach (Collider2D collider in Physics2D.OverlapCircleAll(center, radius))
+        {
+            EnemyCat cat = collider.GetComponentInParent<EnemyCat>();
+            if (cat != null && cat.CanBeHit && catsHit.Add(cat)) cat.TakeHit();
         }
     }
 }

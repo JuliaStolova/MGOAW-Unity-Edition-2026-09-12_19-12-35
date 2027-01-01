@@ -14,6 +14,8 @@ public class InventoryUI : MonoBehaviour
     // PlayerMovement reads this, because WASD moves the selection instead of the player.
     public static bool IsSelecting { get; private set; }
 
+    public int SelectedSlot => selectedSlot;
+
     private int selectedSlot;
 
     private void Awake()
@@ -42,11 +44,7 @@ public class InventoryUI : MonoBehaviour
         Keyboard kb = Keyboard.current;
         if (kb == null || slotIcons.Length == 0) return;
 
-        if (kb.eKey.wasPressedThisFrame)
-        {
-            IsSelecting = !IsSelecting;
-            RefreshSelection();
-        }
+        if (kb.eKey.wasPressedThisFrame) SetSelecting(!IsSelecting);
 
         if (!IsSelecting) return;
 
@@ -54,6 +52,13 @@ public class InventoryUI : MonoBehaviour
         if (kb.sKey.wasPressedThisFrame) MoveSelection(Vector2.down);
         if (kb.aKey.wasPressedThisFrame) MoveSelection(Vector2.left);
         if (kb.dKey.wasPressedThisFrame) MoveSelection(Vector2.right);
+    }
+
+    // Also used by the crafting table, which needs the player to choose items.
+    public void SetSelecting(bool selecting)
+    {
+        IsSelecting = selecting;
+        RefreshSelection();
     }
 
     // Goes to the nearest slot in that direction on screen, so it works for any arrangement of slots.
